@@ -1,0 +1,300 @@
+/* === AEM SECTION RESET — required for correct iframe sizing === */
+main > div,
+main > .section,
+main > .section:first-of-type {
+  margin: 0;
+}
+main > .section > div {
+  max-width: none;
+  padding: 0;
+}
+body {
+  overflow: hidden;
+}
+
+/* === BRAND TOKENS === */
+main .get-solution-details {
+  --widget-accent: #2563eb;
+  --widget-accent-text: #fff;
+  --widget-surface: #fff;
+  --widget-border: #e0e0e0;
+  --widget-radius: 0.5rem;
+  --widget-fw-heading: 700;
+  --widget-letter-spacing: normal;
+  --widget-btn-transform: none;
+  --widget-btn-transition: opacity 0.15s ease;
+}
+
+/* === LAYOUT === */
+main .get-solution-details {
+  font-family: inherit;
+  padding: 0;
+  box-sizing: border-box;
+  background: transparent;
+  overflow-x: hidden;
+}
+
+/* === DETAIL CARD === */
+main .get-solution-details .detail-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--widget-surface);
+  border: 1px solid var(--widget-border);
+  border-radius: var(--widget-radius);
+  overflow: hidden;
+}
+
+/* Hero image */
+main .get-solution-details .detail-hero {
+  flex-shrink: 0;
+}
+
+main .get-solution-details .detail-hero img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+/* Info section */
+main .get-solution-details .detail-info {
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+/* Category chip */
+main .get-solution-details .category-chip {
+  display: inline-block;
+  align-self: flex-start;
+  background: var(--widget-accent);
+  color: var(--widget-accent-text);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 1rem;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+/* Name heading */
+main .get-solution-details .detail-name {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: var(--widget-fw-heading);
+  line-height: 1.3;
+  letter-spacing: var(--widget-letter-spacing);
+  color: var(--text-color, #1a1a1a);
+  word-break: break-word;
+}
+
+/* Description */
+main .get-solution-details .detail-desc {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #555;
+  word-break: break-word;
+}
+
+/* Features */
+main .get-solution-details .features-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-color, #333);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: 0.125rem;
+}
+
+main .get-solution-details .features-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+main .get-solution-details .features-list li {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: #555;
+}
+
+/* Related products */
+main .get-solution-details .related-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.125rem;
+}
+
+main .get-solution-details .related-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-color, #555);
+}
+
+main .get-solution-details .related-chip {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--widget-accent);
+  border-radius: 1rem;
+  color: var(--widget-accent);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  font-family: inherit;
+  line-height: 1.4;
+}
+
+main .get-solution-details button.related-chip:hover {
+  background: var(--widget-accent);
+  color: var(--widget-accent-text);
+}
+
+/* CTA button */
+main .get-solution-details .cta-btn {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 0.25rem;
+  padding: 0.4rem 1rem;
+  background: var(--widget-accent);
+  color: var(--widget-accent-text);
+  border: none;
+  border-radius: var(--widget-radius);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: var(--widget-letter-spacing);
+  text-transform: var(--widget-btn-transform);
+  text-align: center;
+  cursor: pointer;
+  transition: var(--widget-btn-transition);
+  text-decoration: none;
+  max-width: 100%;
+  word-break: break-word;
+  font-family: inherit;
+}
+
+main .get-solution-details .cta-btn:hover {
+  opacity: 0.85;
+}
+
+main .get-solution-details .cta-btn:focus-visible {
+  outline: 2px solid var(--widget-accent);
+  outline-offset: 2px;
+}
+
+/* === RESPONSIVE — side-by-side layout at wider widths === */
+@media (min-width: 480px) {
+  main .get-solution-details .detail-card {
+    flex-direction: row;
+  }
+
+  main .get-solution-details .detail-hero {
+    width: 45%;
+    min-width: 180px;
+  }
+
+  main .get-solution-details .detail-hero img {
+    aspect-ratio: 4 / 3;
+    height: 100%;
+  }
+
+  main .get-solution-details .detail-info {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+/* === DARK MODE — dual strategy === */
+@media (prefers-color-scheme: dark) {
+  body { background: transparent; }
+  main .get-solution-details {
+    --widget-surface: #1e1e1e;
+    --widget-border: #333;
+    --widget-secondary: #aaa;
+    color: #eee;
+  }
+
+  main .get-solution-details .detail-card {
+    background: #1e1e1e;
+    border-color: #333;
+  }
+
+  main .get-solution-details .detail-name {
+    color: #f0f0f0;
+  }
+
+  main .get-solution-details .detail-desc {
+    color: #aaa;
+  }
+
+  main .get-solution-details .features-label {
+    color: #ccc;
+  }
+
+  main .get-solution-details .features-list li {
+    color: #aaa;
+  }
+
+  main .get-solution-details .related-label {
+    color: #aaa;
+  }
+
+  main .get-solution-details .related-chip {
+    border-color: #5b9aff;
+    color: #5b9aff;
+  }
+
+  main .get-solution-details button.related-chip:hover {
+    background: #5b9aff;
+    color: #1e1e1e;
+  }
+}
+
+body.dark { background: transparent; }
+body.dark main .get-solution-details {
+  --widget-surface: #1e1e1e;
+  --widget-border: #333;
+  --widget-secondary: #aaa;
+  color: #eee;
+}
+
+body.dark main .get-solution-details .detail-card {
+  background: #1e1e1e;
+  border-color: #333;
+}
+
+body.dark main .get-solution-details .detail-name {
+  color: #f0f0f0;
+}
+
+body.dark main .get-solution-details .detail-desc {
+  color: #aaa;
+}
+
+body.dark main .get-solution-details .features-label {
+  color: #ccc;
+}
+
+body.dark main .get-solution-details .features-list li {
+  color: #aaa;
+}
+
+body.dark main .get-solution-details .related-label {
+  color: #aaa;
+}
+
+body.dark main .get-solution-details .related-chip {
+  border-color: #5b9aff;
+  color: #5b9aff;
+}
+
+body.dark main .get-solution-details button.related-chip:hover {
+  background: #5b9aff;
+  color: #1e1e1e;
+}

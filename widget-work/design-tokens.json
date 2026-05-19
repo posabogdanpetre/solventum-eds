@@ -1,0 +1,14 @@
+{
+  "accent": "#2563eb",
+  "accentText": "#ffffff",
+  "surface": "#ffffff",
+  "border": "#e0e0e0",
+  "radius": "0.5rem",
+  "fontWeightHeading": "600",
+  "letterSpacing": "normal",
+  "textTransform": "none",
+  "btnTransition": "opacity 0.15s ease",
+  "fallback": false,
+  "brandGreen": "#05DD4D",
+  "notes": "Solventum brand green extracted from site. Using #2563eb as primary accent per widget prompt guidance."
+}

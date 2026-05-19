@@ -1,0 +1,301 @@
+/* === AEM SECTION RESET — required for correct iframe sizing === */
+main > div,
+main > .section,
+main > .section:first-of-type {
+  margin: 0;
+}
+
+main > .section > div {
+  max-width: none;
+  padding: 0;
+}
+
+body {
+  overflow: hidden;
+}
+
+/* === BRAND TOKENS === */
+/* Source: widget-work/design-tokens.json — Solventum */
+main .find-authorized-distributor {
+  --widget-accent: #2563eb;
+  --widget-accent-text: #fff;
+  --widget-surface: #fff;
+  --widget-border: #e0e0e0;
+  --widget-radius: 0.375rem;
+  --widget-fw-heading: 600;
+  --widget-letter-spacing: normal;
+  --widget-btn-transform: none;
+  --widget-btn-transition: opacity 0.15s ease;
+}
+
+/* === LAYOUT === */
+main .find-authorized-distributor {
+  font-family: inherit;
+  padding: 0.75rem;
+  box-sizing: border-box;
+  background: transparent;
+  overflow-x: hidden;
+}
+
+/* === DIVISION SELECTOR === */
+main .find-authorized-distributor .division-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.625rem;
+}
+
+main .find-authorized-distributor .selector-label {
+  font-size: 0.8125rem;
+  font-weight: var(--widget-fw-heading, 600);
+  color: #555;
+  white-space: nowrap;
+}
+
+main .find-authorized-distributor .btn-group {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--widget-border, #e0e0e0);
+  border-radius: var(--widget-radius, 0.375rem);
+  overflow: hidden;
+  flex: 1;
+}
+
+main .find-authorized-distributor .division-btn {
+  flex: 1;
+  padding: 0.375rem 0.5rem;
+  border: none;
+  border-right: 1px solid var(--widget-border, #e0e0e0);
+  background: var(--widget-surface, #fff);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--widget-btn-transition, opacity 0.15s ease);
+  color: inherit;
+  font-family: inherit;
+}
+
+main .find-authorized-distributor .division-btn:last-child {
+  border-right: none;
+}
+
+main .find-authorized-distributor .division-btn.active {
+  background: var(--widget-accent, #2563eb);
+  color: var(--widget-accent-text, #fff);
+}
+
+main .find-authorized-distributor .division-btn:hover:not(.active) {
+  background: #f5f5f5;
+}
+
+main .find-authorized-distributor .division-btn:focus-visible {
+  outline: 2px solid var(--widget-accent, #2563eb);
+  outline-offset: -2px;
+}
+
+/* === DISTRIBUTOR LIST === */
+main .find-authorized-distributor .distributor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* === DISTRIBUTOR CARD === */
+main .find-authorized-distributor .distributor-card {
+  background: var(--widget-surface, #fff);
+  border: 1px solid var(--widget-border, #e0e0e0);
+  border-radius: var(--widget-radius, 0.375rem);
+  padding: 0.625rem 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+/* === CARD INFO === */
+main .find-authorized-distributor .card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+main .find-authorized-distributor .card-title {
+  margin: 0 0 0.125rem;
+  font-size: 0.875rem;
+  font-weight: var(--widget-fw-heading, 600);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+main .find-authorized-distributor .card-phone {
+  margin: 0 0 0.125rem;
+  font-size: 0.8125rem;
+  color: #555;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+main .find-authorized-distributor .card-categories {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #666;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* === CARD ACTIONS === */
+main .find-authorized-distributor .card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex-shrink: 0;
+  align-items: flex-end;
+}
+
+main .find-authorized-distributor .cta-link {
+  font-size: 0.8125rem;
+  font-weight: var(--widget-fw-heading, 600);
+  color: var(--widget-accent, #2563eb);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: var(--widget-btn-transition, opacity 0.15s ease);
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+main .find-authorized-distributor .cta-link:hover {
+  opacity: 0.75;
+  text-decoration: underline;
+}
+
+main .find-authorized-distributor .cta-link:focus-visible {
+  outline: 2px solid var(--widget-accent, #2563eb);
+  outline-offset: 2px;
+}
+
+/* === EMPTY STATE === */
+main .find-authorized-distributor .empty-state {
+  font-size: 0.8125rem;
+  color: #666;
+  text-align: center;
+  padding: 1rem 0;
+  margin: 0;
+}
+
+/* === DARK MODE — media query for standalone EDS preview === */
+@media (prefers-color-scheme: dark) {
+  body { background: transparent; }
+  main .find-authorized-distributor {
+    --widget-surface: #1e1e1e;
+    --widget-border: #333;
+    --widget-secondary: #aaa;
+    color: #eee;
+  }
+
+  main .find-authorized-distributor .card-title {
+    color: #f0f0f0;
+  }
+
+  main .find-authorized-distributor .distributor-card {
+    background: #1e1e1e;
+    border-color: #333;
+  }
+
+  main .find-authorized-distributor .division-btn {
+    background: #1e1e1e;
+    border-color: #333;
+    color: #e0e0e0;
+  }
+
+  main .find-authorized-distributor .division-btn.active {
+    background: var(--widget-accent, #2563eb);
+    color: var(--widget-accent-text, #fff);
+  }
+
+  main .find-authorized-distributor .division-btn:hover:not(.active) {
+    background: #2a2a2a;
+  }
+
+  main .find-authorized-distributor .btn-group {
+    border-color: #333;
+  }
+
+  main .find-authorized-distributor .card-phone,
+  main .find-authorized-distributor .selector-label {
+    color: #aaa;
+  }
+
+  main .find-authorized-distributor .card-categories {
+    color: #999;
+  }
+
+  main .find-authorized-distributor .cta-link {
+    color: #60a5fa;
+  }
+}
+
+/* === DARK MODE — body.dark class for Shadow DOM inside ChatGPT === */
+body.dark { background: transparent; }
+body.dark main .find-authorized-distributor {
+  --widget-surface: #1e1e1e;
+  --widget-border: #333;
+  --widget-secondary: #aaa;
+  color: #eee;
+}
+
+body.dark main .find-authorized-distributor .card-title {
+  color: #f0f0f0;
+}
+
+body.dark main .find-authorized-distributor .distributor-card {
+  background: #1e1e1e;
+  border-color: #333;
+}
+
+body.dark main .find-authorized-distributor .division-btn {
+  background: #1e1e1e;
+  border-color: #333;
+  color: #e0e0e0;
+}
+
+body.dark main .find-authorized-distributor .division-btn.active {
+  background: var(--widget-accent, #2563eb);
+  color: var(--widget-accent-text, #fff);
+}
+
+body.dark main .find-authorized-distributor .division-btn:hover:not(.active) {
+  background: #2a2a2a;
+}
+
+body.dark main .find-authorized-distributor .btn-group {
+  border-color: #333;
+}
+
+body.dark main .find-authorized-distributor .card-phone,
+body.dark main .find-authorized-distributor .selector-label {
+  color: #aaa;
+}
+
+body.dark main .find-authorized-distributor .card-categories {
+  color: #777;
+}
+
+body.dark main .find-authorized-distributor .cta-link {
+  color: #60a5fa;
+}
+
+/* === RESPONSIVE === */
+@media (width >= 480px) {
+  main .find-authorized-distributor .distributor-card {
+    align-items: center;
+  }
+}
